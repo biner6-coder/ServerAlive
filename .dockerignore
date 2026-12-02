@@ -5,6 +5,7 @@
 bin/
 dist/
 data/
+docs/
 *.exe
 *.db
 *.db-shm

@@ -1,6 +1,6 @@
 services:
   serveralive:
-    image: serveralive/serveralive:v0.1.0-beta
+    image: biner6/serveralive:v0.1.0-beta
     build:
       context: .
       dockerfile: Dockerfile

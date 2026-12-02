@@ -15,7 +15,10 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Release-v0.1.0--beta%20(%E6%B5%8B%E8%AF%95%E7%89%88%20%2F%20Beta)-f59e0b?style=flat-square" alt="Version v0.1.0-beta" />
-  <img src="https://img.shields.io/badge/Docker-linux%2Famd64%20%7C%20linux%2Farm64-0ea5e9?style=flat-square&logo=docker&logoColor=white" alt="Multi-Arch Docker" />
+  <a href="https://hub.docker.com/r/biner6/serveralive">
+    <img src="https://img.shields.io/badge/Docker%20Hub-biner6%2Fserveralive-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Hub" />
+  </a>
+  <img src="https://img.shields.io/badge/Arch-linux%2Famd64%20%7C%20linux%2Farm64-0ea5e9?style=flat-square" alt="Multi-Arch Docker" />
   <img src="https://img.shields.io/badge/I18N-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%20%7C%20English-10b981?style=flat-square" alt="Languages" />
 </p>
 
@@ -90,21 +93,17 @@
 
 ### 快速部署（Docker 测试版 `v0.1.0-beta`）
 
-#### 步骤 1：下载对应架构的 Docker 镜像包
-前往 **[Releases (v0.1.0-beta)](https://github.com/biner6-coder/ServerAlive/releases/tag/v0.1.0-beta)** 下载离线镜像包：
-- **x86_64 架构**（Intel/AMD 软路由、群晖、飞牛 fnOS、威联通、Unraid、云服务器）：`serveralive-v0.1.0-beta-linux-amd64.tar`
-- **ARM64 架构**（树莓派、RK3588、ARM NAS、甲骨文 ARM）：`serveralive-v0.1.0-beta-linux-arm64.tar`
+#### 方式一：直接从 Docker Hub 拉取启动（推荐，自动识别 `amd64` / `arm64`）
 
-执行导入（或在 NAS / Portainer 网页端「镜像 -> 导入」上传）：
 ```bash
-docker load -i serveralive-v0.1.0-beta-linux-amd64.tar
+docker pull biner6/serveralive:v0.1.0-beta
 ```
 
-#### 步骤 2：使用 Docker Compose 启动
+创建 `docker-compose.yml` 并一键启动：
 ```yaml
 services:
   serveralive:
-    image: serveralive/serveralive:v0.1.0-beta
+    image: biner6/serveralive:v0.1.0-beta # 也可使用 biner6/serveralive:beta
     container_name: serveralive
     restart: unless-stopped
     ports:
@@ -123,7 +122,7 @@ docker compose up -d
 ```
 启动后浏览器访问：`http://<宿主机IP>:10100`
 
-#### 自定义端口启动示例（如改为 `8088` 与 `8089`）
+#### 方式二：自定义端口启动示例（如改为 `8088` 与 `8089`）
 ```bash
 docker run -d \
   --name serveralive \
@@ -134,7 +133,16 @@ docker run -d \
   -p 8088:8088 \
   -p 8089:8089 \
   -v $(pwd)/data:/app/data \
-  serveralive/serveralive:v0.1.0-beta
+  biner6/serveralive:v0.1.0-beta
+```
+
+#### 方式三：离线 / NAS 导入 `.tar` 镜像包
+若网络环境拉取 Docker Hub 较慢，也可前往 **[GitHub Releases (v0.1.0-beta)](https://github.com/biner6-coder/ServerAlive/releases/tag/v0.1.0-beta)** 下载离线镜像包：
+- **x86_64 架构**：`serveralive-v0.1.0-beta-linux-amd64.tar`
+- **ARM64 架构**：`serveralive-v0.1.0-beta-linux-arm64.tar`
+
+```bash
+docker load -i serveralive-v0.1.0-beta-linux-amd64.tar
 ```
 
 ### 环境变量表
@@ -178,21 +186,16 @@ docker run -d \
 
 ### Quick Start (`v0.1.0-beta`)
 
-#### 1. Download & Load the Docker Image Archive
-Download the archive matching your CPU architecture from **[Releases (v0.1.0-beta)](https://github.com/biner6-coder/ServerAlive/releases/tag/v0.1.0-beta)**:
-- **x86_64 (`amd64`)**: `serveralive-v0.1.0-beta-linux-amd64.tar`
-- **ARM64 (`arm64`)**: `serveralive-v0.1.0-beta-linux-arm64.tar`
-
+#### 1. Pull Multi-Arch Image from Docker Hub (`linux/amd64` & `linux/arm64`)
 ```bash
-docker load -i serveralive-v0.1.0-beta-linux-amd64.tar
+docker pull biner6/serveralive:v0.1.0-beta
 ```
-*(Or upload the `.tar` directly via Synology Container Manager / fnOS / QNAP / Portainer `Images -> Import`.)*
 
-#### 2. Start with Docker Compose
+Start with Docker Compose:
 ```yaml
 services:
   serveralive:
-    image: serveralive/serveralive:v0.1.0-beta
+    image: biner6/serveralive:v0.1.0-beta # or biner6/serveralive:beta
     container_name: serveralive
     restart: unless-stopped
     ports:
@@ -210,6 +213,9 @@ services:
 docker compose up -d
 ```
 Then open `http://<host-ip>:10100` in your browser.
+
+#### 2. Offline Tarball Import (Optional)
+Offline archives (`serveralive-v0.1.0-beta-linux-amd64.tar` & `serveralive-v0.1.0-beta-linux-arm64.tar`) are also available on **[GitHub Releases (v0.1.0-beta)](https://github.com/biner6-coder/ServerAlive/releases/tag/v0.1.0-beta)** via `docker load -i`.
 
 ### Environment Variables
 

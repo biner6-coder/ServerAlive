@@ -1,0 +1,20 @@
+services:
+  serveralive:
+    image: serveralive/serveralive:v0.1.0-beta
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: serveralive
+    restart: unless-stopped
+    ports:
+      # 格式: "宿主机端口:容器内端口"
+      # 可通过环境变量自定义 Web UI 端口（默认 10100）与客户端状态接收端口（默认 10101）
+      - "${SA_UI_PORT:-10100}:${SA_UI_PORT:-10100}"
+      - "${SA_AGENT_PORT:-10101}:${SA_AGENT_PORT:-10101}"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - SA_UI_PORT=${SA_UI_PORT:-10100}
+      - SA_AGENT_PORT=${SA_AGENT_PORT:-10101}
+      - SA_DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data

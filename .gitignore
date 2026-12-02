@@ -1,0 +1,28 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+serveralive
+serveralive-server
+serveralive-agent
+
+# Runtime data
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend dependencies & build
+/web/node_modules/
+/internal/webui/dist/*
+!/internal/webui/dist/.gitkeep
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

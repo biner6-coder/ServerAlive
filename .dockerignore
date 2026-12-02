@@ -1,0 +1,16 @@
+.git
+.github
+.vscode
+.idea
+bin/
+dist/
+data/
+*.exe
+*.db
+*.db-shm
+*.db-wal
+web/node_modules/
+internal/webui/dist/
+README.md
+PRD.md
+ARCHITECTURE.md

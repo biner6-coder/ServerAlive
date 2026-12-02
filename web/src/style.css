@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "@vue-flow/core/dist/style.css";
+@import "@vue-flow/core/dist/theme-default.css";
+
+:root {
+  /* Default Palette: Pulse Emerald (matching brand logo) */
+  --sa-accent: #10b981;
+  --sa-accent-hover: #059669;
+  --sa-accent-soft: rgba(16, 185, 129, 0.16);
+  --sa-accent-glow: rgba(16, 185, 129, 0.45);
+
+  /* Light Mode Surfaces */
+  --sa-bg-base: #f1f5f9;
+  --sa-panel-bg: rgba(255, 255, 255, 0.84);
+  --sa-panel-solid: #ffffff;
+  --sa-card-bg: rgba(255, 255, 255, 0.9);
+  --sa-border: rgba(15, 23, 42, 0.1);
+  --sa-border-strong: rgba(15, 23, 42, 0.18);
+  --sa-text-primary: #0f172a;
+  --sa-text-secondary: #475569;
+  --sa-text-muted: #64748b;
+  --sa-edge-track: rgba(100, 116, 139, 0.35);
+}
+
+html.dark {
+  --sa-bg-base: #090d16;
+  --sa-panel-bg: rgba(15, 23, 42, 0.78);
+  --sa-panel-solid: #0f172a;
+  --sa-card-bg: rgba(17, 25, 40, 0.86);
+  --sa-border: rgba(148, 163, 184, 0.16);
+  --sa-border-strong: rgba(148, 163, 184, 0.28);
+  --sa-text-primary: #f8fafc;
+  --sa-text-secondary: #cbd5e1;
+  --sa-text-muted: #94a3b8;
+  --sa-edge-track: rgba(148, 163, 184, 0.28);
+}
+
+/* Color Palettes */
+html[data-palette="emerald"] {
+  --sa-accent: #10b981;
+  --sa-accent-hover: #059669;
+  --sa-accent-soft: rgba(16, 185, 129, 0.16);
+  --sa-accent-glow: rgba(16, 185, 129, 0.5);
+}
+
+html[data-palette="unifi"] {
+  --sa-accent: #006fff;
+  --sa-accent-hover: #0058cc;
+  --sa-accent-soft: rgba(0, 111, 255, 0.16);
+  --sa-accent-glow: rgba(56, 189, 248, 0.55);
+}
+
+html[data-palette="violet"] {
+  --sa-accent: #8b5cf6;
+  --sa-accent-hover: #7c3aed;
+  --sa-accent-soft: rgba(139, 92, 246, 0.18);
+  --sa-accent-glow: rgba(167, 139, 250, 0.52);
+}
+
+html[data-palette="amber"] {
+  --sa-accent: #f59e0b;
+  --sa-accent-hover: #d97706;
+  --sa-accent-soft: rgba(245, 158, 11, 0.18);
+  --sa-accent-glow: rgba(251, 191, 36, 0.5);
+}
+
+html[data-palette="slate"] {
+  --sa-accent: #38bdf8;
+  --sa-accent-hover: #0284c7;
+  --sa-accent-soft: rgba(56, 189, 248, 0.16);
+  --sa-accent-glow: rgba(56, 189, 248, 0.45);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--sa-bg-base);
+  color: var(--sa-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+}
+
+/* UniFi Network Topology Flow Animation */
+@keyframes unifi-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.unifi-edge-pulse {
+  stroke-dasharray: 6 12;
+  animation: unifi-dash-flow 1.3s linear infinite;
+}
+
+/* Vue Flow Overrides for Clean UniFi Look */
+.vue-flow__pane {
+  cursor: grab;
+}
+.vue-flow__pane.dragging {
+  cursor: grabbing;
+}
+.vue-flow__handle {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 9999px !important;
+  border: 2px solid var(--sa-panel-solid) !important;
+  background: var(--sa-accent) !important;
+  opacity: 0.35;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.vue-flow__node:hover .vue-flow__handle {
+  opacity: 1;
+}
+.vue-flow__node.selected > div {
+  box-shadow: 0 0 0 2px var(--sa-accent), 0 12px 30px -8px rgba(0, 0, 0, 0.35);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}

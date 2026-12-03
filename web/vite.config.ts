@@ -3,7 +3,10 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
+const isDemo = process.env.VITE_DEMO_MODE === 'true'
+
 export default defineConfig({
+  base: isDemo ? '/ServerAlive/' : '/',
   plugins: [
     vue({
       template: {
@@ -20,7 +23,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../internal/webui/dist',
+    outDir: isDemo ? '../dist/gh-pages' : '../internal/webui/dist',
     emptyOutDir: true,
   },
   server: {

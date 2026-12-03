@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { assetUrl } from '@/utils/format'
 
 const props = defineProps<{
   bgType: 'image' | 'solid'
@@ -14,8 +15,9 @@ const bgStyle = computed(() => {
       backgroundColor: props.bgValue || 'var(--sa-bg-base)',
     }
   }
+  const resolved = assetUrl(props.bgValue || '/builtin-assets/Background.jpg')
   return {
-    backgroundImage: `url("${props.bgValue || '/builtin-assets/Background.jpg'}")`,
+    backgroundImage: `url("${resolved}")`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     filter: props.bgBlur > 0 ? `blur(${props.bgBlur}px)` : 'none',

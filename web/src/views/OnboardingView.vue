@@ -5,6 +5,7 @@ import { Globe, ShieldCheck, Sparkles } from 'lucide-vue-next'
 import { api, setStoredToken } from '@/api/client'
 import { setAppLocale } from '@/i18n'
 import { useAppStore } from '@/stores/app'
+import { assetUrl } from '@/utils/format'
 import BackgroundLayer from '@/components/common/BackgroundLayer.vue'
 import type { SupportedLocale } from '@/types/models'
 
@@ -80,7 +81,7 @@ async function handleComplete(skipAuth: boolean) {
       <!-- Brand Header -->
       <div class="mb-6 flex items-center gap-4">
         <img
-          src="/builtin-assets/logo.png"
+          :src="assetUrl('/builtin-assets/logo.png')"
           alt="ServerAlive"
           class="h-14 w-14 rounded-2xl bg-white/90 p-1.5 shadow-md"
         />

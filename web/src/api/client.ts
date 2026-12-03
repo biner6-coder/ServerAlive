@@ -6,14 +6,21 @@ import type {
   NodeItem,
   SystemSettings,
 } from '@/types/models'
+import { IS_DEMO_MODE } from '@/utils/format'
+import { demoApi, getDemoToken, setDemoToken } from './demoMock'
 
 const TOKEN_KEY = 'sa_auth_token'
 
 export function getStoredToken(): string {
+  if (IS_DEMO_MODE) return getDemoToken()
   return localStorage.getItem(TOKEN_KEY) || ''
 }
 
 export function setStoredToken(token: string) {
+  if (IS_DEMO_MODE) {
+    setDemoToken(token)
+    return
+  }
   if (token) {
     localStorage.setItem(TOKEN_KEY, token)
   } else {
@@ -43,7 +50,7 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   return data as T
 }
 
-export const api = {
+const httpApi = {
   bootstrap: () => request<BootstrapResponse>('/api/v1/bootstrap'),
 
   completeOnboarding: (payload: {
@@ -149,3 +156,5 @@ export const api = {
       `/api/v1/favicon?url=${encodeURIComponent(targetUrl)}`,
     ),
 }
+
+export const api = IS_DEMO_MODE ? demoApi : httpApi

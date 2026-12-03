@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { assetUrl } from '@/utils/format'
 import {
   Activity,
   BookOpen,
@@ -94,7 +95,7 @@ const iconSpec = computed(() => {
   >
     <img
       v-if="isImageUrl"
-      :src="icon"
+      :src="assetUrl(icon)"
       alt=""
       class="rounded-lg object-contain"
       :style="{ width: `${size + 4}px`, height: `${size + 4}px` }"

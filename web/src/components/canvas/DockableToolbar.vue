@@ -15,6 +15,7 @@ import {
   ZoomOut,
 } from 'lucide-vue-next'
 import { useAppStore } from '@/stores/app'
+import { IS_DEMO_MODE } from '@/utils/format'
 import type { ToolbarDock } from '@/types/models'
 
 const emit = defineEmits<{
@@ -104,7 +105,7 @@ async function onPointerUp() {
     nextDock = 'left'
   } else if (snapPreview.value === 'right') {
     nextDock = 'right'
-  } else {
+  } else if (!IS_DEMO_MODE) {
     localStorage.setItem('sa_toolbar_x', String(Math.round(floatPos.value.x)))
     localStorage.setItem('sa_toolbar_y', String(Math.round(floatPos.value.y)))
   }

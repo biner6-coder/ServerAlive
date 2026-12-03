@@ -32,7 +32,14 @@
 </p>
 
 <p align="center">
+  <a href="https://biner6-coder.github.io/ServerAlive/">
+    <img src="https://img.shields.io/badge/%F0%9F%9A%80%20%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C%20Live%20Demo-biner6--coder.github.io%2FServerAlive-10b981?style=for-the-badge" alt="Live Demo" />
+  </a>
+</p>
+
+<p align="center">
   <a href="#中文说明">📖 中文说明</a> ·
+  <a href="https://biner6-coder.github.io/ServerAlive/">🧪 在线体验 / Live Demo</a> ·
   <a href="#实机使用截图--live-screenshots">🖼️ 实机截图 / Screenshots</a> ·
   <a href="#english-documentation">🌐 English Documentation</a> ·
   <a href="https://github.com/biner6-coder/ServerAlive/releases/tag/v0.1.0-beta">📦 下载测试版 / Download Beta</a>

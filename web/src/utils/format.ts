@@ -1,3 +1,14 @@
+export const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
+
+export function assetUrl(path?: string): string {
+  if (!path) return ''
+  if (path.startsWith('/builtin-assets/')) {
+    const base = import.meta.env.BASE_URL || '/'
+    return `${base.replace(/\/$/, '')}${path}`
+  }
+  return path
+}
+
 export function formatBytes(bytes?: number): string {
   if (!bytes || bytes <= 0) return '0 B'
   const units = ['B', 'KB', 'MB', 'GB', 'TB']

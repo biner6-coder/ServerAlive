@@ -18,7 +18,7 @@ import {
 import NodeIcon from '@/components/common/NodeIcon.vue'
 import { api, setStoredToken } from '@/api/client'
 import { useAppStore } from '@/stores/app'
-import { BUILTIN_ICONS } from '@/utils/format'
+import { assetUrl, BUILTIN_ICONS } from '@/utils/format'
 import type { SupportedLocale, ThemeMode, ThemePalette } from '@/types/models'
 
 const props = defineProps<{
@@ -234,7 +234,7 @@ const timezones = [
           style="border-color: var(--sa-border)"
         >
           <div class="mb-3 hidden items-center gap-2.5 px-2 md:flex">
-            <img src="/builtin-assets/logo.png" alt="Logo" class="h-7 w-7 rounded-lg bg-white/90 p-0.5" />
+            <img :src="assetUrl('/builtin-assets/logo.png')" alt="Logo" class="h-7 w-7 rounded-lg bg-white/90 p-0.5" />
             <span class="truncate text-sm font-bold">{{ t('settings.title') }}</span>
           </div>
 
@@ -629,7 +629,7 @@ const timezones = [
                     }"
                   >
                     <img
-                      :src="bg.url_path"
+                      :src="assetUrl(bg.url_path)"
                       :alt="bg.name"
                       class="h-28 w-full cursor-pointer object-cover"
                       @click="store.saveSettings({ bg_type: 'image', bg_value: bg.url_path })"

@@ -5,7 +5,10 @@ import enUS from './locales/en-US'
 
 export type SupportedLocale = 'zh-CN' | 'zh-TW' | 'en-US'
 
-const savedLocale = (localStorage.getItem('sa_locale') as SupportedLocale) || 'zh-CN'
+const isDemo = import.meta.env.VITE_DEMO_MODE === 'true'
+const savedLocale = isDemo
+  ? 'zh-CN'
+  : (localStorage.getItem('sa_locale') as SupportedLocale) || 'zh-CN'
 
 export const i18n = createI18n({
   legacy: false,
@@ -20,6 +23,8 @@ export const i18n = createI18n({
 
 export function setAppLocale(locale: SupportedLocale) {
   i18n.global.locale.value = locale
-  localStorage.setItem('sa_locale', locale)
+  if (!isDemo) {
+    localStorage.setItem('sa_locale', locale)
+  }
   document.documentElement.lang = locale
 }

@@ -21,9 +21,10 @@ import DeleteConfirmModal from '@/components/modals/DeleteConfirmModal.vue'
 import SettingsModal from '@/components/settings/SettingsModal.vue'
 import { api } from '@/api/client'
 import { useAppStore } from '@/stores/app'
+import { assetUrl, IS_DEMO_MODE } from '@/utils/format'
 import type { NodeItem } from '@/types/models'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const store = useAppStore()
 
 const showNodeModal = ref(false)
@@ -127,7 +128,7 @@ async function toggleNetworkMode() {
       <div class="flex min-w-0 items-center gap-3">
         <div class="flex shrink-0 items-center gap-2.5">
           <img
-            src="/builtin-assets/logo.png"
+            :src="assetUrl('/builtin-assets/logo.png')"
             alt="Logo"
             class="h-8 w-8 rounded-xl bg-white/90 p-1 shadow-sm"
           />
@@ -311,5 +312,29 @@ async function toggleNetworkMode() {
       :visible="showSettingsModal"
       @close="showSettingsModal = false"
     />
+
+    <!-- Ephemeral Demo Mode Notice Pill -->
+    <div
+      v-if="IS_DEMO_MODE"
+      class="fixed bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[11px] shadow-lg backdrop-blur-xl"
+      style="background: var(--sa-panel-bg); border-color: var(--sa-border-strong); color: var(--sa-text-secondary)"
+    >
+      <span class="h-2 w-2 rounded-full bg-amber-400" />
+      <span>
+        {{
+          locale === 'en-US'
+            ? 'Live Sandbox Demo · Ephemeral memory only (refresh to reset)'
+            : '在线体验模式 · 访客数据不保留（刷新页面即重置）'
+        }}
+      </span>
+      <button
+        type="button"
+        class="cursor-pointer font-semibold underline hover:opacity-80"
+        style="color: var(--sa-accent)"
+        onclick="window.location.reload()"
+      >
+        {{ locale === 'en-US' ? 'Reset Now' : '立即重置' }}
+      </button>
+    </div>
   </div>
 </template>

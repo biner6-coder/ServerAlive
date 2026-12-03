@@ -1,7 +1,9 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { api, getStoredToken, setStoredToken } from '@/api/client'
+import { buildSimulatedNasMetrics } from '@/api/demoMock'
 import { setAppLocale } from '@/i18n'
+import { IS_DEMO_MODE } from '@/utils/format'
 import type {
   AssetItem,
   EdgeItem,
@@ -84,6 +86,7 @@ export const useAppStore = defineStore('app', () => {
 
   let ws: WebSocket | null = null
   let wsReconnectTimer: ReturnType<typeof setTimeout> | null = null
+  let demoSimTimer: ReturnType<typeof setInterval> | null = null
   let syncDebounceTimer: ReturnType<typeof setTimeout> | null = null
 
   function applyVisualPreferences(
@@ -143,6 +146,16 @@ export const useAppStore = defineStore('app', () => {
 
   function connectWebSocket() {
     disconnectWebSocket()
+    if (IS_DEMO_MODE) {
+      demoSimTimer = setInterval(() => {
+        const nasPayload = buildSimulatedNasMetrics()
+        liveHosts.value = {
+          ...liveHosts.value,
+          [nasPayload.node_id]: nasPayload,
+        }
+      }, 2800)
+      return
+    }
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
     const tok = getStoredToken()
     const wsUrl = `${proto}//${window.location.host}/api/v1/ws${tok ? `?token=${encodeURIComponent(tok)}` : ''}`
@@ -190,6 +203,10 @@ export const useAppStore = defineStore('app', () => {
   }
 
   function disconnectWebSocket() {
+    if (demoSimTimer) {
+      clearInterval(demoSimTimer)
+      demoSimTimer = null
+    }
     if (wsReconnectTimer) {
       clearTimeout(wsReconnectTimer)
       wsReconnectTimer = null
